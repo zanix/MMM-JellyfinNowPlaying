@@ -56,14 +56,18 @@ test("serverUrl must be http(s) and is normalized", () => {
 });
 
 test("enums, booleans and numbers fall back or clamp", () => {
-  const {config, warnings} = validate(withKey({fontSize: "huge", playbackLocation: "REMOTE", useWebSocket: "yes", updateInterval: 1, stoppedDisplaySeconds: 1e9}));
+  const {config, warnings} = validate(withKey({fontSize: "huge", playbackLocation: "REMOTE", useWebSocket: "yes", showPausedStreams: "no", updateInterval: 1, pausedDisplaySeconds: -5, stoppedDisplaySeconds: 1e9}));
   assert.equal(config.fontSize, "small");
   assert.equal(config.playbackLocation, "remote");
   assert.equal(config.useWebSocket, true);
+  assert.equal(config.showPausedStreams, true);
   assert.equal(config.updateInterval, 5);
+  assert.equal(config.pausedDisplaySeconds, 0);
   assert.equal(config.stoppedDisplaySeconds, 3600);
-  assert.equal(warnings.length, 4);
+  assert.equal(warnings.length, 6);
   assert.equal(validate(withKey({updateInterval: NaN})).config.updateInterval, DEFAULTS.updateInterval);
+  assert.equal(validate(withKey({pausedDisplaySeconds: NaN})).config.pausedDisplaySeconds, DEFAULTS.pausedDisplaySeconds);
+  assert.equal(validate(withKey({showPausedStreams: false, pausedDisplaySeconds: 30})).config.showPausedStreams, false);
   assert.equal(validate(withKey({mediaTypeFilterMode: "block"})).config.mediaTypeFilterMode, "block");
 });
 

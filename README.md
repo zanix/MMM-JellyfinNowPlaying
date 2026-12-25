@@ -123,6 +123,7 @@ Jellyfin requires an API key for authentication. You can generate an API key by 
 | `password`              | –                              | <p>The password for your Jellyfin account. May be empty, but a warning is logged when `username` is set.</p><p>Used When not using `apiKey`<br>**Type:** `string`</p> |
 | `updateInterval`        | `10`                           | <p>Seconds between updates (used when WebSocket is unavailable)</p><p>**Type:** `integer`<br>**Example:** `5`<br>**Unit:** `seconds`<br>**Range:** `5` to `3600`</p> |
 | `useWebSocket`          | `true`                         | <p>Live updates via Jellyfin's `/socket`, falling back to polling</p><p>**Type:** `boolean`<br>**Possible values:** `true`, `false`</p> |
+| `pausedDisplaySeconds`  | `10`                           | <p>How long a paused session stays visible when `showPausedStreams` is `false` (`0` hides immediately)</p><p>**Type:** `integer`<br>**Example:** `5`<br>**Unit:** `seconds`<br>**Range:** `0` to `3600`</p> |
 | `stoppedDisplaySeconds` | `10`                           | <p>How long a stopped session stays visible (`0` disables)</p><p>**Type:** `integer`<br>**Example:** `5`<br>**Unit:** `seconds`<br>**Range:** `0` to `3600`</p> |
 | `showUserAvatar`         | `true`                        | <p>Shows the user's avatar image</p><p>**Type:** `boolean`<br>**Possible values:** `true`, `false`</p> |
 | `showUserName`           | `true`                        | <p>Shows the user's name</p><p>**Type:** `boolean`<br>**Possible values:** `true`, `false`</p> |
@@ -134,6 +135,7 @@ Jellyfin requires an API key for authentication. You can generate an API key by 
 | `showPoster`             | `true`                        | <p>Shows the media poster</p><p>**Type:** `boolean`<br>**Possible values:** `true`, `false`</p> |
 | `showTranscode`          | `true`                        | <p>Shows a badge over the poster when the stream is being transcoded (requires `showPoster`)</p><p>**Type:** `boolean`<br>**Possible values:** `true`, `false`</p> |
 | `showMultipleUsers`     | `true`                         | <p>Show all sessions, otherwise only the first</p><p>**Type:** `boolean`<br>**Possible values:** `true`, `false`</p> |
+| `showPausedStreams`     | `true`                         | <p>Always show paused sessions regardless of `pausedDisplaySeconds`; when `false`, paused sessions are hidden once paused longer than `pausedDisplaySeconds`</p><p>**Type:** `boolean`<br>**Possible values:** `true`, `false`</p> |
 | `playbackLocation`      | `"all"`                        | <p>Show local, remote, or all sessions</p><p>**Type:** `enum`<br>**Example:** `local`<br>**Possible values:** `"all"`, `"local"` or `"remote"`</p> |
 | `mediaTypes`            | `[]` (all)                     | <p>Filter by Media types.</p><p>**Type:** `array`<br>**Example:** `[ "movie", "series" ]`<br>**Possible values:** `movie`, `series`, `music`, `other`</p> |
 | `mediaTypeFilterMode`   | `"allow"`                      | <p>Set the `mediaType` filter as an allow or block-list</p><p>**Type:** `enum`<br>**Possible values:** `allow`, `block`</p> |
@@ -178,7 +180,7 @@ Here is an example of an entry in `config.js`.
 The config is validated and sanitized when the module starts, in both the browser and the helper. Problems are logged:
 
 - **Errors** stop the module and show "invalid configuration" (or "no credentials"): an invalid `serverUrl` (must be `http://` or `https://`), or neither an `apiKey` nor a `username`. The `apiKey` takes priority; `username` and `password` are ignored when it is set.
-- **Warnings** replace the bad value with its default: unknown option values (`fontSize`, `playbackLocation`, filter modes, `mediaTypes`) and out-of-range numbers (`updateInterval` 5–3600, `stoppedDisplaySeconds` 0–3600, clamped). An empty `password` is allowed but logs a warning.
+- **Warnings** replace the bad value with its default: unknown option values (`fontSize`, `playbackLocation`, filter modes, `mediaTypes`) and out-of-range numbers (`updateInterval` 5–3600, `pausedDisplaySeconds` and `stoppedDisplaySeconds` 0–3600, clamped). An empty `password` is allowed but logs a warning.
 - Header templates have `<` and `>` removed, and text values are length-limited.
 - Style options (sizes and colors) are not validated; they are used as written.
 
