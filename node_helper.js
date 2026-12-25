@@ -100,7 +100,7 @@ module.exports = NodeHelper.create({
       identifier,
       config,
       client: new JellyfinClient(config, {log: Log}),
-      tracker: new SessionTracker(config.stoppedDisplaySeconds),
+      tracker: new SessionTracker(config.stoppedDisplaySeconds, config),
       lastSessions: [],
       timer: null,
       expiryTimer: null,
@@ -341,7 +341,7 @@ module.exports = NodeHelper.create({
       instance.lastError = null;
     }
     const config = instance.config;
-    // Filter -> track recently stopped -> map user names -> limit count.
+    // Filter -> track recently paused/stopped -> map user names -> limit count.
     let list = filterSessions(sessions, config);
     list = instance.tracker.update(list);
     list = applyUserMap(list, config.userMapping);
@@ -358,8 +358,8 @@ module.exports = NodeHelper.create({
   },
 
   /**
-   * Re-publishes when the oldest stopped session is due to expire. Without this a stopped
-   * card would stay until the next poll or WebSocket message, which may never come.
+   * Re-publishes when the oldest paused or stopped session is due to expire. Without this an
+   * expiring card would stay until the next poll or WebSocket message, which may never come.
    * @param {*} instance The instance object to schedule for.
    * @param {*} sessions The raw session list that was just published.
    * @returns void
@@ -372,7 +372,7 @@ module.exports = NodeHelper.create({
     }
     // Wait a bit more so the session is past its limit when the tracker runs.
     instance.expiryTimer = setTimeout(() => {
-      Log.debug("Stopped session expired, refreshing");
+      Log.debug("Session expired, refreshing");
       this.publish(instance, sessions);
     }, wait + 50);
   },

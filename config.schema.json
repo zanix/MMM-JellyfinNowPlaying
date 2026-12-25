@@ -26,6 +26,13 @@
       "default": true,
       "description": "Live updates via the Jellyfin WebSocket, falling back to polling"
     },
+    "pausedDisplaySeconds": {
+      "type": "integer",
+      "default": 10,
+      "minimum": 0,
+      "maximum": 3600,
+      "description": "Seconds a paused session stays visible when showPausedStreams is false (0 hides immediately)"
+    },
     "stoppedDisplaySeconds": {
       "type": "integer",
       "default": 10,
@@ -89,6 +96,11 @@
       "type": "boolean",
       "default": true,
       "description": "Show all sessions, otherwise only the first"
+    },
+    "showPausedStreams": {
+      "type": "boolean",
+      "default": true,
+      "description": "Always show paused sessions; when false, paused sessions are hidden after pausedDisplaySeconds"
     },
     "hideWhenIdle": {
       "type": "boolean",

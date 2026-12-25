@@ -19,6 +19,7 @@ Module.register("MMM-JellyfinNowPlaying", {
     useWebSocket: true,
 
     // Timing
+    pausedDisplaySeconds: 10,  // Seconds, minimum 0
     stoppedDisplaySeconds: 10,  // Seconds, minimum 0
     updateInterval: 10,  // Seconds, minimum 5
 
@@ -33,6 +34,7 @@ Module.register("MMM-JellyfinNowPlaying", {
     showPoster: true,
     showTranscode: true,
     showMultipleUsers: true,
+    showPausedStreams: true,
     hideWhenIdle: true,
 
     // Look and Feel
